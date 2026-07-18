@@ -1,0 +1,56 @@
+# Terraform state and plans (contain resource IDs, sensitive data)
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+*.tfplan.*
+tfplan.bin
+.terraform/
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Security tool outputs (contain audit findings, resource ARNs, account IDs)
+output/
+outputs/
+prowler-output*/
+scoutsuite-output*/
+*.ocsf.json
+audit-report-*.html
+audit-report-*.csv
+audit-report-*.json
+
+# AWS credentials (never commit)
+.aws/
+credentials
+*.pem
+*.key
+
+# macOS junk
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files (may contain secrets)
+.env
+.env.local
+
+# Screenshots with sensitive info (redact before adding manually)
+docs/screenshots/*-raw.png
