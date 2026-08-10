@@ -138,6 +138,34 @@ evidence/
   post-deploy-audit.png # Prowler scan after landing zone (placeholder)
 ```
 
+## Proof it works
+
+Deployed live in a sandbox AWS account on 18 July 2026. All 37 resources came up cleanly, the CIS-relevant Prowler checks passed 100%, and `terraform destroy` cleanly reversed everything to zero AWS spend.
+
+**1. Terraform init and caller identity verification**
+
+![Terraform init and caller identity](docs/screenshots/01-terraform-init.png)
+
+**2. Terraform plan: 37 resources to add**
+
+![Terraform plan](docs/screenshots/02-terraform-plan.png)
+
+**3. Terraform apply complete with outputs**
+
+![Terraform apply success](docs/screenshots/03-terraform-apply-success.png)
+
+**4. Key resources deployed**
+
+![Apply summary table](docs/screenshots/04-apply-summary-table.png)
+
+**5. Prowler scan: 100% pass on CloudTrail, IAM, and KMS**
+
+![Prowler 100% pass](docs/screenshots/06-prowler-100pct-pass.png)
+
+**6. Clean teardown: 37 resources destroyed, zero cost carryover**
+
+![Terraform destroy complete](docs/screenshots/05-terraform-destroy-complete.png)
+
 ## License
 
 MIT. Use it, fork it, ship it.
